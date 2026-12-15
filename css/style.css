@@ -20,3 +20,70 @@ main{min-width:0;padding:26px clamp(14px,3vw,36px) 90px;max-width:1400px;width:1
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 .v5-banner{background:linear-gradient(120deg,#164d32,#3c8b50);color:white;border-radius:20px;padding:20px;margin:0 0 17px;box-shadow:var(--shadow)}.v5-banner h2{font-size:22px;margin:0 0 5px}.v5-banner p{opacity:.88;font-size:12px;margin:0}.v5-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:12px 0}.v5-card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:13px;min-width:0}.v5-card h4{margin:5px 0;font-size:14px}.v5-card p{font-size:11px;color:var(--muted);line-height:1.5;margin:4px 0}.npc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}.npc-card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:12px;display:flex;gap:10px;align-items:flex-start}.npc-avatar{width:43px;height:43px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;font-size:24px;flex-shrink:0}.npc-card .details{min-width:0;flex:1}.npc-card b{font-size:13px}.npc-card small{display:block;color:var(--muted);font-size:10px;margin:3px 0}.v5-chip{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:30px;padding:5px 8px;font-size:10px;color:var(--muted);margin:2px}.chatbox{height:min(52vh,440px);overflow:auto;background:var(--surface2);border:1px solid var(--line);border-radius:15px;padding:10px}.chatmsg{display:flex;gap:8px;margin:9px 0;align-items:flex-start}.chatmsg .bubble{background:var(--surface);border:1px solid var(--line);border-radius:4px 13px 13px 13px;padding:9px 11px;max-width:88%;font-size:12px;line-height:1.5}.chatmsg.me{justify-content:flex-end}.chatmsg.me .bubble{background:#e8f5e9;color:#244431;border-radius:13px 4px 13px 13px}.chatmsg small{display:block;font-size:9px;color:var(--muted);margin-top:3px}.v5-inputrow{display:flex;gap:7px;margin-top:9px}.v5-inputrow input{min-width:0;flex:1;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);padding:11px}.v5-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.v5-actions .btn{min-height:36px;padding:8px 10px}.v5-table{width:100%;border-collapse:collapse;font-size:11px}.v5-table td,.v5-table th{padding:8px;border-bottom:1px solid var(--line);text-align:left}@media(max-width:680px){.npc-grid{grid-template-columns:1fr}.v5-banner{padding:16px}.v5-inputrow{position:sticky;bottom:70px;background:var(--surface);padding:6px 0}}
+
+
+/* Mobile header alignment fix for Telegram Mini Apps */
+@media (max-width: 680px) {
+  .top {
+    height: auto;
+    min-height: 64px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .brand {
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand > div:last-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .brand h1 {
+    font-size: 17px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .brand small {
+    display: block;
+    max-width: 34ch;
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  .top-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 42px;
+    width: 100%;
+    gap: 7px;
+  }
+
+  .top-actions .btn {
+    min-width: 0;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 6px;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+
+  .top-actions .btn.icon {
+    width: 42px;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand h1 { font-size: 16px; }
+  .brand small { font-size: 9px; }
+  .top-actions .btn { font-size: 11px; }
+}
